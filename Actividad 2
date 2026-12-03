@@ -1,0 +1,164 @@
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int opcion = 0;
+
+    while (opcion != 9) {
+        cout << endl;
+        cout << "1. Aprobados y desaprobados" << endl;
+        cout << "2. Suma, mayor, menor y promedio" << endl;
+        cout << "3. Dividir un numero por 2" << endl;
+        cout << "4. Serie de 11 en 11" << endl;
+        cout << "5. Contar pares e impares" << endl;
+        cout << "6. Sumar pares del 1 al 100" << endl;
+        cout << "7. Primeros 300 numeros" << endl;
+        cout << "8. Quinta potencia" << endl;
+        cout << "9. Salir" << endl;
+
+        cout << "Elija una actividad: ";
+        cin >> opcion;
+
+        if (opcion == 1) {
+            int nota, aprobados = 0, desaprobados = 0;
+
+            for (int i = 1; i <= 10; i++) {
+                cout << "Ingrese una nota: ";
+                cin >> nota;
+
+                if (nota >= 7) {
+                    aprobados++;
+                }
+                else {
+                    desaprobados++;
+                }
+            }
+
+            cout << "Aprobados: " << aprobados << endl;
+            cout << "Desaprobados: " << desaprobados << endl;
+        }
+
+        else if (opcion == 2) {
+            int numero, suma = 0, mayor, menor;
+            float promedio;
+
+            for (int i = 1; i <= 10; i++) {
+                cout << "Ingrese un numero: ";
+                cin >> numero;
+
+                suma = suma + numero;
+
+                if (i == 1) {
+                    mayor = numero;
+                    menor = numero;
+                }
+
+                if (numero > mayor) {
+                    mayor = numero;
+                }
+
+                if (numero < menor) {
+                    menor = numero;
+                }
+            }
+
+            promedio = suma / 10.0;
+
+            cout << "Suma: " << suma << endl;
+            cout << "Mayor: " << mayor << endl;
+            cout << "Menor: " << menor << endl;
+            cout << "Promedio: " << promedio << endl;
+        }
+
+        else if (opcion == 3) {
+            float numero;
+
+            cout << "Ingrese un numero: ";
+            cin >> numero;
+
+            while (numero >= 0.01) {
+                numero = numero / 2;
+                cout << numero << endl;
+            }
+        }
+
+        else if (opcion == 4) {
+            for (int i = 1; i <= 25; i++) {
+                cout << i * 11 << endl;
+            }
+        }
+
+        else if (opcion == 5) {
+            int n, numero;
+            int pares = 0, impares = 0;
+
+            cout << "Cuantos numeros ingresara: ";
+            cin >> n;
+
+            for (int i = 1; i <= n; i++) {
+                cout << "Ingrese un numero: ";
+                cin >> numero;
+
+                if (numero % 2 == 0) {
+                    pares++;
+                }
+                else {
+                    impares++;
+                }
+            }
+
+            cout << "Pares: " << pares << endl;
+            cout << "Impares: " << impares << endl;
+        }
+
+        else if (opcion == 6) {
+            int suma = 0;
+
+            for (int i = 2; i <= 100; i = i + 2) {
+                cout << i << endl;
+                suma = suma + i;
+            }
+
+            cout << "Sumatoria: " << suma << endl;
+        }
+
+        else if (opcion == 7) {
+            int impares = 0, suma = 0;
+
+            for (int i = 1; i <= 300; i++) {
+                suma = suma + i;
+
+                if (i % 2 != 0) {
+                    impares++;
+                }
+            }
+
+            cout << "Cantidad de impares: " << impares << endl;
+            cout << "Sumatoria: " << suma << endl;
+        }
+
+        else if (opcion == 8) {
+            int x, resultado = 1;
+
+            cout << "Ingrese un numero: ";
+            cin >> x;
+
+            for (int i = 1; i <= 5; i++) {
+                resultado = resultado * x;
+            }
+
+            cout << "Resultado: " << resultado << endl;
+        }
+
+        else if (opcion == 9) {
+            cout << "Saliendo..." << endl;
+        }
+
+        else {
+            cout << "Opcion incorrecta" << endl;
+        }
+    }
+
+    return 0;
+}
