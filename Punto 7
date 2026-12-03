@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int impares = 0;
+    int suma = 0;
+
+    for (int i = 1; i <= 300; i++) {
+        suma = suma + i;
+
+        if (i % 2 != 0) {
+            impares = impares + 1;
+        }
+    }
+
+    cout << "Cantidad de impares: " << impares << endl;
+    cout << "Sumatoria: " << suma << endl;
+
+    return 0;
+}
