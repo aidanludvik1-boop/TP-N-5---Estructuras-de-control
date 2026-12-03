@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int nota, aprobados = 0, desaprobados = 0;
+
+    for (int i = 1; i <= 10; i++) {
+        cout << "Ingrese una nota: ";
+        cin >> nota;
+
+        if (nota >= 7) {
+            aprobados = aprobados + 1;
+        }
+        else {
+            desaprobados = desaprobados + 1;
+        }
+    }
+
+    cout << "Aprobados: " << aprobados << endl;
+    cout << "Desaprobados: " << desaprobados << endl;
+
+    return 0;
+}
